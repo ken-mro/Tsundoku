@@ -7,18 +7,31 @@ public class BookInfoRepository : IBookInfoRepository
 {
     private string _dbPath = Constants.DataBasePath;
     private SQLiteAsyncConnection _conn = default!;
+    private Task? _init;
+    private readonly object _initLock = new();
 
     public BookInfoRepository()
     {
     }
 
-    private async Task Init()
+    // The app, the first tab and the startup share-intent check all query at launch. Every caller
+    // awaits the same task, so none of them runs a query before the table exists (on a fresh
+    // install that showed "no such table: BookInfo").
+    private Task Init()
     {
-        if (_conn != null)
-            return;
+        lock (_initLock)
+        {
+            if (_init is null || _init.IsFaulted)
+                _init = CreateConnectionAsync();
+            return _init;
+        }
+    }
 
-        _conn = new SQLiteAsyncConnection(_dbPath);
-        await _conn.CreateTableAsync<BookInfo>();
+    private async Task CreateConnectionAsync()
+    {
+        var conn = new SQLiteAsyncConnection(_dbPath);
+        await conn.CreateTableAsync<BookInfo>();
+        _conn = conn;
     }
 
     public async Task<int> AddBookInfoAsync(string isbn10, bool isRead)

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Tsundoku.Views.SettingsPageView"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:strings="clr-namespace:Tsundoku.Resources"
+    xmlns:viewmodels="clr-namespace:Tsundoku.ViewModels"
+    Title="{x:Static strings:AppResources.Settings}"
+    x:DataType="viewmodels:SettingsPageViewModel">
+
+
+    <Grid>
+        <ScrollView>
+            <VerticalStackLayout Padding="20,16,20,24" Spacing="8">
+
+                <Label Style="{StaticResource SectionHeader}" Text="{x:Static strings:AppResources.Data}" />
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout>
+                        <Grid Padding="16,14" ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding BackupCommand}" />
+                            </Grid.GestureRecognizers>
+                            <VerticalStackLayout Spacing="4">
+                                <Label Style="{StaticResource RowTitle}" Text="{x:Static strings:AppResources.Backup}" />
+                                <Label
+                                    LineBreakMode="WordWrap"
+                                    Style="{StaticResource Caption}"
+                                    Text="{x:Static strings:AppResources.BackupDescription}" />
+                            </VerticalStackLayout>
+                            <Label Grid.Column="1" Style="{StaticResource Chevron}" Text="›" />
+                        </Grid>
+                        <BoxView Style="{StaticResource Divider}" />
+                        <Grid Padding="16,14" ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding RestoreCommand}" />
+                            </Grid.GestureRecognizers>
+                            <VerticalStackLayout Spacing="4">
+                                <Label Style="{StaticResource RowTitle}" Text="{x:Static strings:AppResources.Restore}" />
+                                <Label
+                                    LineBreakMode="WordWrap"
+                                    Style="{StaticResource Caption}"
+                                    Text="{x:Static strings:AppResources.RestoreDescription}" />
+                            </VerticalStackLayout>
+                            <Label Grid.Column="1" Style="{StaticResource Chevron}" Text="›" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Label
+                    Margin="0,16,0,0"
+                    HorizontalOptions="Center"
+                    Style="{StaticResource Caption}"
+                    Text="{Binding VersionString}" />
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <ActivityIndicator
+            HorizontalOptions="Center"
+            IsRunning="{Binding IsBusy}"
+            IsVisible="{Binding IsBusy}"
+            VerticalOptions="Center" />
+    </Grid>
+</ContentPage>

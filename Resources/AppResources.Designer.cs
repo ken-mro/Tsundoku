@@ -464,5 +464,113 @@ namespace Tsundoku.Resources {
                 return ResourceManager.GetString("OrTypeIsbn", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Settings.
+        /// </summary>
+        internal static string Settings {
+            get {
+                return ResourceManager.GetString("Settings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Data.
+        /// </summary>
+        internal static string Data {
+            get {
+                return ResourceManager.GetString("Data", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Back up.
+        /// </summary>
+        internal static string Backup {
+            get {
+                return ResourceManager.GetString("Backup", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Save all your books to a file. Keep it somewhere safe, such as Files, Google Drive or iCloud Drive..
+        /// </summary>
+        internal static string BackupDescription {
+            get {
+                return ResourceManager.GetString("BackupDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to There are no books to back up..
+        /// </summary>
+        internal static string NoBooksToBackUp {
+            get {
+                return ResourceManager.GetString("NoBooksToBackUp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Restore.
+        /// </summary>
+        internal static string Restore {
+            get {
+                return ResourceManager.GetString("Restore", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Replace the books in this app with those in a backup file..
+        /// </summary>
+        internal static string RestoreDescription {
+            get {
+                return ResourceManager.GetString("RestoreDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Replace the {0} books in this app with the {1} books in the backup? This cannot be undone..
+        /// </summary>
+        internal static string RestoreConfirm {
+            get {
+                return ResourceManager.GetString("RestoreConfirm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Restored {0} books..
+        /// </summary>
+        internal static string RestoreCompleted {
+            get {
+                return ResourceManager.GetString("RestoreCompleted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This file is not a Tsundoku backup, or it is damaged..
+        /// </summary>
+        internal static string InvalidBackupFile {
+            get {
+                return ResourceManager.GetString("InvalidBackupFile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Version {0}.
+        /// </summary>
+        internal static string VersionFormat {
+            get {
+                return ResourceManager.GetString("VersionFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Saved {0} books to the backup file..
+        /// </summary>
+        internal static string BackupSaved {
+            get {
+                return ResourceManager.GetString("BackupSaved", resourceCulture);
+            }
+        }
     }
 }

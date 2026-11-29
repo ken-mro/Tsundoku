@@ -77,6 +77,23 @@ public class BookInfoRepository : IBookInfoRepository
         return result;
     }
 
+    public async Task<IReadOnlyList<BookInfo>> GetAllBookInfosAsync()
+    {
+        await Init();
+        return await _conn.Table<BookInfo>().ToListAsync();
+    }
+
+    public async Task ReplaceAllBookInfosAsync(IEnumerable<BookInfo> books)
+    {
+        await Init();
+        var rows = books.ToList();
+        await _conn.RunInTransactionAsync(conn =>
+        {
+            conn.DeleteAll<BookInfo>();
+            conn.InsertAll(rows);
+        });
+    }
+
     private Book GetBook(BookInfo bookInfo)
     {
         return new Book

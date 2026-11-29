@@ -62,6 +62,7 @@ Check("CertificatePageView", () => new CertificatePageView(certVm));
 Check("RegisterPageView", () => new RegisterPageView(new RegisterPageViewModel(repo, null!, null!)));
 Check("ConfirmBookView", () => new ConfirmBookView(new ConfirmBookViewModel("4101010013", repo, null!, null!)));
 Check("PayWallView", () => new PayWallView(new PayWallViewModel(null!, null!)));
+Check("SettingsPageView", () => new SettingsPageView(new SettingsPageViewModel(repo)));
 Check("MainPage (empty)", () => new MainPage(new MainPageViewModel(new FakeRepo(empty: true))));
 
 foreach (var p in typeof(MainPageViewModel).GetProperties(BindingFlags.Public | BindingFlags.Instance).Where(p => p.Name.Contains("String")))
@@ -91,6 +92,8 @@ class FakeRepo(bool empty = false) : IBookInfoRepository
     public Task<int> AddBookInfoAsync(string isbn10, bool isRead) => Task.FromResult(1);
     public Task<int> DeleteBookInfoAsync(int id) => Task.FromResult(1);
     public Task<int> UpdateReadStatusAsync(int Id, DateTime readDateTime, bool read) => Task.FromResult(1);
+    public Task<IReadOnlyList<BookInfo>> GetAllBookInfosAsync() => Task.FromResult<IReadOnlyList<BookInfo>>([]);
+    public Task ReplaceAllBookInfosAsync(IEnumerable<BookInfo> books) => Task.CompletedTask;
 }
 
 class FakeNamedSizes : Microsoft.Maui.Controls.Internals.IFontNamedSizeService

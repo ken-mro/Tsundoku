@@ -27,6 +27,12 @@
                 ContentTemplate="{DataTemplate views:RegisterPageView}"
                 Route="RegisterPage" />
         </Tab>
+        <Tab Title="{x:Static strings:AppResources.Settings}" Icon="tab_settings.png">
+            <ShellContent
+                Title="{x:Static strings:AppResources.Settings}"
+                ContentTemplate="{DataTemplate views:SettingsPageView}"
+                Route="SettingsPage" />
+        </Tab>
     </TabBar>
 
 </Shell>

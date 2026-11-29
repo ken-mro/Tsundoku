@@ -7,18 +7,31 @@ public class BookInfoRepository : IBookInfoRepository
 {
     private string _dbPath = Constants.DataBasePath;
     private SQLiteAsyncConnection _conn = default!;
+    private Task? _init;
+    private readonly object _initLock = new();
 
     public BookInfoRepository()
     {
     }
 
-    private async Task Init()
+    // The app, the first tab and the startup share-intent check all query at launch. Every caller
+    // awaits the same task, so none of them runs a query before the table exists (on a fresh
+    // install that showed "no such table: BookInfo").
+    private Task Init()
     {
-        if (_conn != null)
-            return;
+        lock (_initLock)
+        {
+            if (_init is null || _init.IsFaulted)
+                _init = CreateConnectionAsync();
+            return _init;
+        }
+    }
 
-        _conn = new SQLiteAsyncConnection(_dbPath);
-        await _conn.CreateTableAsync<BookInfo>();
+    private async Task CreateConnectionAsync()
+    {
+        var conn = new SQLiteAsyncConnection(_dbPath);
+        await conn.CreateTableAsync<BookInfo>();
+        _conn = conn;
     }
 
     public async Task<int> AddBookInfoAsync(string isbn10, bool isRead)
@@ -62,6 +75,23 @@ public class BookInfoRepository : IBookInfoRepository
         await Init();
         var result = await _conn.ExecuteAsync("UPDATE BookInfo SET Read = ?, ReadDate = ? WHERE Id = ?", read, readDateTime, Id);
         return result;
+    }
+
+    public async Task<IReadOnlyList<BookInfo>> GetAllBookInfosAsync()
+    {
+        await Init();
+        return await _conn.Table<BookInfo>().ToListAsync();
+    }
+
+    public async Task ReplaceAllBookInfosAsync(IEnumerable<BookInfo> books)
+    {
+        await Init();
+        var rows = books.ToList();
+        await _conn.RunInTransactionAsync(conn =>
+        {
+            conn.DeleteAll<BookInfo>();
+            conn.InsertAll(rows);
+        });
     }
 
     private Book GetBook(BookInfo bookInfo)

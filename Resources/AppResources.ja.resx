@@ -252,4 +252,49 @@
   <data name="OrTypeIsbn" xml:space="preserve">
     <value>または ISBN を入力</value>
   </data>
+  <data name="Settings" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="Data" xml:space="preserve">
+    <value>データ</value>
+  </data>
+  <data name="Backup" xml:space="preserve">
+    <value>バックアップ</value>
+  </data>
+  <data name="BackupDescription" xml:space="preserve">
+    <value>登録した本をすべてファイルに保存します。ファイルアプリや Google ドライブ、iCloud Drive など、安全な場所に保管してください。</value>
+  </data>
+  <data name="NoBooksToBackUp" xml:space="preserve">
+    <value>バックアップする本がありません。</value>
+  </data>
+  <data name="Restore" xml:space="preserve">
+    <value>復元</value>
+  </data>
+  <data name="RestoreDescription" xml:space="preserve">
+    <value>バックアップファイルの内容で、アプリ内の本を置き換えます。</value>
+  </data>
+  <data name="RestoreConfirm" xml:space="preserve">
+    <value>アプリ内の {0} 冊を、バックアップの {1} 冊に置き換えます。元に戻すことはできません。よろしいですか？</value>
+  </data>
+  <data name="RestoreCompleted" xml:space="preserve">
+    <value>{0} 冊を復元しました。</value>
+  </data>
+  <data name="InvalidBackupFile" xml:space="preserve">
+    <value>Tsundoku のバックアップファイルではないか、ファイルが壊れています。</value>
+  </data>
+  <data name="About" xml:space="preserve">
+    <value>このアプリについて</value>
+  </data>
+  <data name="TermsOfService" xml:space="preserve">
+    <value>利用規約</value>
+  </data>
+  <data name="PrivacyPolicy" xml:space="preserve">
+    <value>プライバシーポリシー</value>
+  </data>
+  <data name="VersionFormat" xml:space="preserve">
+    <value>バージョン {0}</value>
+  </data>
+  <data name="BackupSaved" xml:space="preserve">
+    <value>{0} 冊をバックアップファイルに保存しました。</value>
+  </data>
 </root>

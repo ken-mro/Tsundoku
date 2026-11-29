@@ -238,6 +238,24 @@
         <Setter Property="Padding" Value="0" />
     </Style>
 
+    <!--  Settings list: section heading, row title, trailing chevron and row divider  -->
+    <Style x:Key="SectionHeader" TargetType="Label" BasedOn="{StaticResource Caption}">
+        <Setter Property="Margin" Value="4,0,0,0" />
+        <Setter Property="FontAttributes" Value="Bold" />
+    </Style>
+    <Style x:Key="RowTitle" TargetType="Label">
+        <Setter Property="FontSize" Value="16" />
+    </Style>
+    <Style x:Key="Chevron" TargetType="Label" BasedOn="{StaticResource Caption}">
+        <Setter Property="FontSize" Value="22" />
+        <Setter Property="VerticalOptions" Value="Center" />
+    </Style>
+    <Style x:Key="Divider" TargetType="BoxView">
+        <Setter Property="HeightRequest" Value="1" />
+        <Setter Property="Margin" Value="16,0" />
+        <Setter Property="Color" Value="{AppThemeBinding Light={StaticResource Line}, Dark={StaticResource LineDark}}" />
+    </Style>
+
     <Style x:Key="SecondaryButton" TargetType="Button">
         <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Ink}, Dark={StaticResource InkLight}}" />
         <Setter Property="BackgroundColor" Value="Transparent" />

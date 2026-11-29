@@ -253,4 +253,49 @@
   <data name="OrTypeIsbn" xml:space="preserve">
     <value>Or type the ISBN</value>
   </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Data" xml:space="preserve">
+    <value>Data</value>
+  </data>
+  <data name="Backup" xml:space="preserve">
+    <value>Back up</value>
+  </data>
+  <data name="BackupDescription" xml:space="preserve">
+    <value>Save all your books to a file. Keep it somewhere safe, such as Files, Google Drive or iCloud Drive.</value>
+  </data>
+  <data name="NoBooksToBackUp" xml:space="preserve">
+    <value>There are no books to back up.</value>
+  </data>
+  <data name="Restore" xml:space="preserve">
+    <value>Restore</value>
+  </data>
+  <data name="RestoreDescription" xml:space="preserve">
+    <value>Replace the books in this app with those in a backup file.</value>
+  </data>
+  <data name="RestoreConfirm" xml:space="preserve">
+    <value>Replace the {0} books in this app with the {1} books in the backup? This cannot be undone.</value>
+  </data>
+  <data name="RestoreCompleted" xml:space="preserve">
+    <value>Restored {0} books.</value>
+  </data>
+  <data name="InvalidBackupFile" xml:space="preserve">
+    <value>This file is not a Tsundoku backup, or it is damaged.</value>
+  </data>
+  <data name="About" xml:space="preserve">
+    <value>About</value>
+  </data>
+  <data name="TermsOfService" xml:space="preserve">
+    <value>Terms of Service</value>
+  </data>
+  <data name="PrivacyPolicy" xml:space="preserve">
+    <value>Privacy Policy</value>
+  </data>
+  <data name="VersionFormat" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
+  <data name="BackupSaved" xml:space="preserve">
+    <value>Saved {0} books to the backup file.</value>
+  </data>
 </root>

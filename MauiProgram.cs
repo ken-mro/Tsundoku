@@ -40,6 +40,9 @@ namespace Tsundoku
             builder.Services.AddSingleton<CertificatePageView>();
             builder.Services.AddSingleton<CertificatePageViewModel>();
 
+            builder.Services.AddSingleton<SettingsPageView>();
+            builder.Services.AddSingleton<SettingsPageViewModel>();
+
             builder.Services.AddTransient<CameraPageView>();
             builder.Services.AddTransient<CameraPageViewModel>();
 

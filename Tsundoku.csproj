@@ -156,10 +156,22 @@
 
 	<!-- Shrink the Java/Kotlin (DEX) code with R8 in Release; Google Play scores DEX optimization.
 	     The build does not pass the keep rules inside bound .jar files to R8, so proguard.cfg carries
-	     them. AndroidReleaseShrinkingTests checks the rules are there. -->
+	     them. AndroidReleaseShrinkingTests checks the rules are there.
+	     private-members drops the SDK's -dontobfuscate and -dontoptimize: R8 renames only private
+	     members (bindings reach public and protected ones through JNI) and optimizes. -->
 	<PropertyGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android' And '$(Configuration)' == 'Release'">
 		<AndroidLinkTool>r8</AndroidLinkTool>
+		<AndroidR8ObfuscationMode>private-members</AndroidR8ObfuscationMode>
 	</PropertyGroup>
+
+	<!-- Google Play reads the optimization and shrinking rates from r8.json in the bundle. Only the
+	     Android workload 36.1.118 and later write it (and ship an R8 whose r8.json Play accepts);
+	     older ones silently ignore AndroidR8ObfuscationMode too, so stop instead. -->
+	<Target Name="_TsundokuRequireR8BuildMetadata" BeforeTargets="_CompileToDalvik"
+	        Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android' And '$(AndroidLinkTool)' == 'r8'">
+		<Error Condition="'$(_AndroidR8BuildMetadataFile)' == ''"
+		       Text="The Android workload is too old to write r8.json. Update it to 36.1.118 or later (dotnet workload update)." />
+	</Target>
 	<ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">
 		<ProguardConfiguration Include="Platforms\Android\proguard.cfg" />
 	</ItemGroup>

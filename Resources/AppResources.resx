@@ -283,6 +283,15 @@
   <data name="InvalidBackupFile" xml:space="preserve">
     <value>This file is not a Tsundoku backup, or it is damaged.</value>
   </data>
+  <data name="About" xml:space="preserve">
+    <value>About</value>
+  </data>
+  <data name="TermsOfService" xml:space="preserve">
+    <value>Terms of Service</value>
+  </data>
+  <data name="PrivacyPolicy" xml:space="preserve">
+    <value>Privacy Policy</value>
+  </data>
   <data name="VersionFormat" xml:space="preserve">
     <value>Version {0}</value>
   </data>

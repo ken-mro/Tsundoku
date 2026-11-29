@@ -63,6 +63,7 @@ Check("RegisterPageView", () => new RegisterPageView(new RegisterPageViewModel(r
 Check("ConfirmBookView", () => new ConfirmBookView(new ConfirmBookViewModel("4101010013", repo, null!, null!)));
 Check("PayWallView", () => new PayWallView(new PayWallViewModel(null!, null!)));
 Check("SettingsPageView", () => new SettingsPageView(new SettingsPageViewModel(repo)));
+Check("LegalPageView", () => new LegalPageView(new LegalPageViewModel("Terms", "legal/terms.en.html")));
 Check("MainPage (empty)", () => new MainPage(new MainPageViewModel(new FakeRepo(empty: true))));
 
 foreach (var p in typeof(MainPageViewModel).GetProperties(BindingFlags.Public | BindingFlags.Instance).Where(p => p.Name.Contains("String")))

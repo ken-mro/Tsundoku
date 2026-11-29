@@ -282,6 +282,15 @@
   <data name="InvalidBackupFile" xml:space="preserve">
     <value>Tsundoku のバックアップファイルではないか、ファイルが壊れています。</value>
   </data>
+  <data name="About" xml:space="preserve">
+    <value>このアプリについて</value>
+  </data>
+  <data name="TermsOfService" xml:space="preserve">
+    <value>利用規約</value>
+  </data>
+  <data name="PrivacyPolicy" xml:space="preserve">
+    <value>プライバシーポリシー</value>
+  </data>
   <data name="VersionFormat" xml:space="preserve">
     <value>バージョン {0}</value>
   </data>

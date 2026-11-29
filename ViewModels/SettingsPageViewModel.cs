@@ -4,6 +4,7 @@ using System.Globalization;
 using System.Text;
 using Tsundoku.Repository;
 using Tsundoku.Resources;
+using Tsundoku.Views;
 
 namespace Tsundoku.ViewModels;
 
@@ -127,5 +128,17 @@ public partial class SettingsPageViewModel : BaseViewModel
         {
             IsBusy = false;
         }
+    }
+
+    [RelayCommand]
+    Task OpenTermsAsync() => OpenLegalAsync(AppResources.TermsOfService, "terms");
+
+    [RelayCommand]
+    Task OpenPrivacyPolicyAsync() => OpenLegalAsync(AppResources.PrivacyPolicy, "privacy");
+
+    static async Task OpenLegalAsync(string title, string document)
+    {
+        var vm = new LegalPageViewModel(title, LegalPageViewModel.AssetPath(document, CultureInfo.CurrentUICulture));
+        await Shell.Current.Navigation.PushAsync(new LegalPageView(vm));
     }
 }

@@ -47,6 +47,30 @@
                 </Border>
 
                 <Label
+                    Margin="4,16,0,0"
+                    Style="{StaticResource SectionHeader}"
+                    Text="{x:Static strings:AppResources.About}" />
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout>
+                        <Grid Padding="16,14" ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding OpenTermsCommand}" />
+                            </Grid.GestureRecognizers>
+                            <Label Style="{StaticResource RowTitle}" Text="{x:Static strings:AppResources.TermsOfService}" VerticalOptions="Center" />
+                            <Label Grid.Column="1" Style="{StaticResource Chevron}" Text="›" />
+                        </Grid>
+                        <BoxView Style="{StaticResource Divider}" />
+                        <Grid Padding="16,14" ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding OpenPrivacyPolicyCommand}" />
+                            </Grid.GestureRecognizers>
+                            <Label Style="{StaticResource RowTitle}" Text="{x:Static strings:AppResources.PrivacyPolicy}" VerticalOptions="Center" />
+                            <Label Grid.Column="1" Style="{StaticResource Chevron}" Text="›" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Label
                     Margin="0,16,0,0"
                     HorizontalOptions="Center"
                     Style="{StaticResource Caption}"

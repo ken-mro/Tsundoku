@@ -42,6 +42,29 @@ public class AndroidReleaseShrinkingTests
         }
     }
 
+    // The build swaps the SDK's generated proguard_xamarin.cfg for this copy without its blanket
+    // keep, so R8 can rename classes (Google Play rated obfuscation at 20% with the blanket keep).
+    // The copy must still keep what the .NET runtime loads by name, or the app cannot start.
+    [Theory]
+    [InlineData("-keep class net.dot.jni.** { *; <init>(); }")]
+    [InlineData("-keep class mono.android.** { *; <init>(...); }")]
+    [InlineData("-keep class mono.MonoRuntimeProvider* { *; <init>(...); }")]
+    [InlineData("-keep class net.dot.android.ApplicationRegistration { *; }")]
+    [InlineData("-keep class net.dot.android.crypto.** { *; <init>(...); }")]
+    public void XamarinRulesReplacement_KeepsRuntimeClasses(string rule)
+    {
+        Assert.Contains(rule, File.ReadAllText(XamarinRulesReplacement()));
+    }
+
+    [Fact]
+    public void XamarinRulesReplacement_DoesNotKeepEveryClass()
+    {
+        Assert.DoesNotContain("class **", File.ReadAllText(XamarinRulesReplacement()));
+    }
+
+    static string XamarinRulesReplacement() =>
+        Path.Combine(RepositoryRoot(), "Platforms", "Android", "proguard_xamarin.cfg");
+
     static string RepositoryRoot()
     {
         var dir = new DirectoryInfo(AppContext.BaseDirectory);

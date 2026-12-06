@@ -26,6 +26,11 @@ namespace Tsundoku
                 })
                 .UseBarcodeReader();
 
+#if IOS
+            builder.ConfigureMauiHandlers(handlers =>
+                handlers.AddHandler<Shell, BottomTabBarShellRenderer>());
+#endif
+
             builder.Services.AddRevenueCatBilling();
 
             builder.Services.AddSingleton(Preferences.Default);

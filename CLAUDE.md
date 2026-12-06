@@ -55,6 +55,13 @@ tools/verify/verify.sh
 - 既存ファイルの BOM と改行コードを維持する（BOM 付きのファイルと BOM なしのファイルが混在している）。
 - `obj/`・`bin/` はコミットしない。
 
+## iOS のストア用ビルド
+
+- iPhone Duo の内側画面を全幅で使うには、iOS 27.1 以降の SDK（Xcode 27.1 以降）でビルドする。27.0 の SDK だとステータスバーの横が空いたままになる。
+- .NET for iOS 27.0 は Xcode 27.0 を要求するので、ビルドする Xcode を `DEVELOPER_DIR` で選び、バージョンチェックを止める:
+  `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer dotnet publish Tsundoku.csproj -f net10.0-ios -c Release -p:ArchiveOnBuild=true -p:RuntimeIdentifier=ios-arm64 -p:ValidateXcodeVersion=false -p:CodesignKey="<Apple Distribution の証明書>" -p:CodesignProvision="Tsundoku"`
+- 27.1 以降の SDK では横向きのタブバーが縦のバーに移るので、`Platforms/iOS/BottomTabBarShellRenderer.cs` で縦のバーを使わない設定にしている。
+
 ## コミット
 
 - 1 コミットは 1 つの変更単位にし、そのコミット単体で `tools/verify/verify.sh` が通る状態にする。
